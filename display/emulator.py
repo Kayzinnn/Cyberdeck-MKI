@@ -57,12 +57,41 @@ def render_dev(state):
     return _box(["Tela 3 - Dev", "", *lines])
 
 
+# Fonte grande em blocos, estilo relógio de LED — cada caractere é uma lista
+# de 5 linhas. Dígitos têm 5 colunas de largura, ":" tem 3.
+_BIG_FONT = {
+    "0": ["█████", "█   █", "█   █", "█   █", "█████"],
+    "1": ["  █  ", " ██  ", "  █  ", "  █  ", "█████"],
+    "2": ["█████", "    █", "█████", "█    ", "█████"],
+    "3": ["█████", "    █", "█████", "    █", "█████"],
+    "4": ["█   █", "█   █", "█████", "    █", "    █"],
+    "5": ["█████", "█    ", "█████", "    █", "█████"],
+    "6": ["█████", "█    ", "█████", "█   █", "█████"],
+    "7": ["█████", "    █", "   █ ", "  █  ", "  █  "],
+    "8": ["█████", "█   █", "█████", "█   █", "█████"],
+    "9": ["█████", "█   █", "█████", "    █", "█████"],
+    ":": ["   ", " █ ", "   ", " █ ", "   "],
+}
+
+
+def _big_text(text: str) -> list:
+    """Transforma uma string (ex: '13:45') em 5 linhas de texto em blocos grandes."""
+    chars = [_BIG_FONT.get(c, ["  ", "  ", "  ", "  ", "  "]) for c in text]
+    rows = []
+    for row_index in range(5):
+        rows.append(" ".join(char_rows[row_index] for char_rows in chars))
+    return rows
+
+
 def render_clock(state):
-    lines = [
-        f"{state.get('time', '--:--')}",
-        f"{state.get('date', '--/--/----')}",
-    ]
-    return _box(["Tela 4 - Relógio", "", *lines])
+    time_str = state.get("time", "--:--")
+    date_str = state.get("date", "--/--/----")
+
+    big_rows = _big_text(time_str)
+    box_width = max(len(row) for row in big_rows) + 2
+
+    content = ["", *big_rows, "", date_str.center(box_width - 2)]
+    return _box(["Tela 4 - Relógio", "", *content], width=box_width)
 
 
 _RENDERERS = {
