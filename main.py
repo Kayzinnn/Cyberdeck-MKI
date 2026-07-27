@@ -5,6 +5,8 @@ Loop principal: coleta os dados dos módulos, monta o "estado" com o
 protocolo padrão, e manda pro emulador (terminal) ou pro ESP32 (serial),
 conforme USE_EMULATOR em config.py.
 """
+from boot import boot_screen
+boot_screen()  # exibe a tela de boot antes de iniciar o loop principal
 
 import time
 
@@ -17,7 +19,7 @@ from modules.cpu import get_cpu_usage
 from modules.ram import get_ram_usage
 from modules.disk import get_disk_usage
 from modules.network import get_ip
-from modules.clock import get_time
+from modules.clock import get_time, get_date
 
 # --- Módulos opcionais: ainda não implementados no seu projeto.
 # O try/except evita que o programa quebre enquanto você não cria cada um.
